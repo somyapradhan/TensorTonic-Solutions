@@ -14,6 +14,6 @@ def pad_sequences(seqs: list, pad_value: int = 0, max_len: int | None = None) ->
     m = max_len if max_len is not None else m
     res = np.full((n, m), pad_value, dtype=int)
     for i in range(n):
-        for j in range(min(len(seqs[i]),m)):
-            res[i][j] = seqs[i][j]
+        t = min(len(seqs[i]),m)
+        res[i][:t] = seqs[i][:t]
     return res
